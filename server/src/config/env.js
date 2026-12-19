@@ -2,17 +2,27 @@ import "dotenv/config";
 import { z } from "zod";
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(["development", "production", "test"])
+  NODE_ENV: z
+    .enum(["development", "production", "test"])
     .default("development"),
+
   PORT: z.coerce.number().default(5000),
+
   CLIENT_URL: z.string().url(),
+
   JWT_SECRET: z.string().min(32),
+
+  MONGODB_URI: z.string().min(1),
 });
 
 const result = envSchema.safeParse(process.env);
 
 if (!result.success) {
-  console.error("Invalid environment variables:", result.error.flatten());
+  console.error(
+    "Environment validation failed:",
+    result.error.flatten()
+  );
+
   process.exit(1);
 }
 

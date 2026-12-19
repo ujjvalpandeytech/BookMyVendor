@@ -1,13 +1,20 @@
 import { Router } from "express";
+import mongoose from "mongoose";
 
 const router = Router();
 
 router.get("/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "BookMyVendor API is running",
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  res.status(databaseConnected ? 200 : 503).json({
+    success: databaseConnected,
+    message: databaseConnected
+      ? "BookMyVendor API is running"
+      : "Database connection unavailable",
+
     data: {
-      status: "healthy",
+      api: "healthy",
+      database: databaseConnected ? "connected" : "disconnected",
       timestamp: new Date().toISOString(),
     },
   });
