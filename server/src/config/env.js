@@ -2,8 +2,7 @@ import "dotenv/config";
 import { z } from "zod";
 
 const envSchema = z.object({
-  NODE_ENV: z
-    .enum(["development", "production", "test"])
+  NODE_ENV: z.enum(["development", "production", "test"])
     .default("development"),
 
   PORT: z.coerce.number().default(5000),
@@ -11,6 +10,8 @@ const envSchema = z.object({
   CLIENT_URL: z.string().url(),
 
   JWT_SECRET: z.string().min(32),
+
+  JWT_REFRESH_SECRET: z.string().min(32),
 
   MONGODB_URI: z.string().min(1),
 });
@@ -23,6 +24,11 @@ if (!result.success) {
     result.error.flatten()
   );
 
+  process.exit(1);
+}
+
+if (result.data.JWT_SECRET === result.data.JWT_REFRESH_SECRET) {
+  console.error("Access and refresh secrets must be different.");
   process.exit(1);
 }
 

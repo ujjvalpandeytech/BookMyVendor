@@ -1,6 +1,8 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 
+import authRoutes from "../modules/auth/auth.routes.js";
+
 const router = Router();
 
 router.get("/health", (req, res) => {
@@ -11,7 +13,6 @@ router.get("/health", (req, res) => {
     message: databaseConnected
       ? "BookMyVendor API is running"
       : "Database connection unavailable",
-
     data: {
       api: "healthy",
       database: databaseConnected ? "connected" : "disconnected",
@@ -19,5 +20,7 @@ router.get("/health", (req, res) => {
     },
   });
 });
+
+router.use("/auth", authRoutes);
 
 export default router;
