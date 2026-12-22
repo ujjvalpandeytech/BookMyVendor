@@ -5,6 +5,7 @@ import authRoutes from "../modules/auth/auth.routes.js";
 import vendorRoutes from "../modules/vendors/vendor.routes.js";
 import serviceRoutes from "../modules/services/service.routes.js";
 import categoryRoutes from "../modules/categories/category.routes.js";
+import bookingRoutes from "../modules/bookings/booking.routes.js";
 
 const router = Router();
 
@@ -28,5 +29,6 @@ router.use("/auth", authRoutes);
 router.use("/vendors", vendorRoutes);
 router.use("/services", serviceRoutes);
 router.use("/categories", categoryRoutes);
+router.use("/bookings", bookingRoutes);
 
 export default router;

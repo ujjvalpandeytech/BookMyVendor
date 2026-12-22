@@ -12,12 +12,14 @@ const bookingSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
     vendor: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "VendorProfile",
       required: true,
+      index: true,
     },
 
     service: {
@@ -27,8 +29,17 @@ const bookingSchema = new mongoose.Schema(
     },
 
     serviceSnapshot: {
-      title: { type: String, required: true },
-      price: { type: Number, required: true, min: 0 },
+      title: {
+        type: String,
+        required: true,
+      },
+
+      price: {
+        type: Number,
+        required: true,
+        min: 0,
+      },
+
       priceType: {
         type: String,
         enum: ["fixed", "hourly", "starting_from"],
@@ -83,12 +94,27 @@ const bookingSchema = new mongoose.Schema(
   }
 );
 
-bookingSchema.index({ customer: 1, createdAt: -1 });
-bookingSchema.index({ vendor: 1, status: 1, scheduledAt: 1 });
-bookingSchema.index({ status: 1, createdAt: -1 });
+bookingSchema.index({
+  customer: 1,
+  createdAt: -1,
+});
+
+bookingSchema.index({
+  vendor: 1,
+  status: 1,
+  scheduledAt: 1,
+});
+
+bookingSchema.index({
+  status: 1,
+  createdAt: -1,
+});
 
 bookingSchema.index(
-  { customer: 1, idempotencyKey: 1 },
+  {
+    customer: 1,
+    idempotencyKey: 1,
+  },
   {
     unique: true,
     partialFilterExpression: {
