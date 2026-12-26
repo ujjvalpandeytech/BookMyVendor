@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
-import api from "../api/axios";
+import api from "../services/axios";
 
 export default function ServiceDetails() {
   const { id } = useParams();
