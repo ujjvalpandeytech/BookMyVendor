@@ -76,6 +76,11 @@ const vendorProfileSchema = new mongoose.Schema(
       default: true,
     },
 
+    isDemo: {
+  type: Boolean,
+  default: false,
+},
+
     averageRating: {
       type: Number,
       default: 0,
