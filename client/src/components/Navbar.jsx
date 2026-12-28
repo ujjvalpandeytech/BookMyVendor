@@ -28,36 +28,40 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
+    { name: "Vendors", path: "/vendors" },
+    { name: "Contact", path: "/contact" },
   ];
 
   const linkClass = ({ isActive }) =>
-    `px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] transition ${
+    `relative px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors duration-200 ${
       isActive
-        ? "text-[#C6A36A]"
-        : "text-[#D8DED8] hover:text-[#C6A36A]"
+        ? "text-[#E7D8BA]"
+        : "text-white/80 hover:text-[#E7D8BA]"
     }`;
 
   const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = async () => {
-    await dispatch(logoutUser());
-    closeMenu();
-    navigate("/login");
+    try {
+      await dispatch(logoutUser());
+    } finally {
+      closeMenu();
+      navigate("/login");
+    }
   };
 
   return (
-    <header className="relative z-50 bg-[#173F35] text-white">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#3F6B5B] text-white shadow-sm">
       <div className="page-container">
+        <div className="flex min-h-[76px] items-center justify-between gap-5">
 
-        <div className="flex min-h-[82px] items-center justify-between gap-5">
-
-          {/* Brand */}
+          {/* BRAND */}
           <Link
             to="/"
             onClick={closeMenu}
-            className="flex items-center gap-3"
+            className="flex shrink-0 items-center gap-3"
           >
-            <div className="flex h-10 w-10 items-center justify-center border border-[#C6A36A]/70 font-editorial text-2xl text-[#C6A36A]">
+            <div className="flex h-10 w-10 items-center justify-center border border-[#E7D8BA] font-editorial text-2xl text-[#E7D8BA]">
               B
             </div>
 
@@ -65,14 +69,15 @@ export default function Navbar() {
               <p className="font-editorial text-[21px] tracking-tight text-white">
                 BookMyVendor
               </p>
-              <p className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.23em] text-[#C6A36A]">
+
+              <p className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.23em] text-[#E7D8BA]">
                 Local living, elevated
               </p>
             </div>
           </Link>
 
-          {/* Desktop links */}
-          <nav className="hidden items-center gap-5 md:flex">
+          {/* DESKTOP NAVIGATION */}
+          <nav className="hidden items-center gap-3 lg:flex">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -84,11 +89,10 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop actions */}
-          <div className="hidden items-center gap-5 md:flex">
-
-            <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#D8DED8]">
-              <MapPin size={13} className="text-[#C6A36A]" />
+          {/* DESKTOP ACTIONS */}
+          <div className="hidden items-center gap-5 lg:flex">
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-white/75">
+              <MapPin size={13} className="text-[#E7D8BA]" />
               Rewa, MP
             </div>
 
@@ -98,7 +102,7 @@ export default function Navbar() {
               <>
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white hover:text-[#C6A36A]"
+                  className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white transition hover:text-[#E7D8BA]"
                 >
                   <LayoutDashboard size={15} />
                   Dashboard
@@ -108,7 +112,7 @@ export default function Navbar() {
                   onClick={handleLogout}
                   title="Logout"
                   aria-label="Logout"
-                  className="text-white/70 transition hover:text-[#C6A36A]"
+                  className="text-white/75 transition hover:text-[#E7D8BA]"
                 >
                   <LogOut size={17} />
                 </button>
@@ -117,14 +121,14 @@ export default function Navbar() {
               <>
                 <Link
                   to="/login"
-                  className="text-[11px] font-bold uppercase tracking-wider text-white hover:text-[#C6A36A]"
+                  className="text-[11px] font-bold uppercase tracking-wider text-white transition hover:text-[#E7D8BA]"
                 >
                   Sign in
                 </Link>
 
                 <Link
                   to="/register"
-                  className="flex items-center gap-2 bg-[#C6A36A] px-5 py-3 text-[10px] font-extrabold uppercase tracking-wider text-[#173F35] transition hover:bg-[#E7D8BA]"
+                  className="flex items-center gap-2 bg-[#E7D8BA] px-5 py-3 text-[10px] font-extrabold uppercase tracking-wider text-[#294B40] transition hover:bg-white"
                 >
                   Get started
                   <ArrowUpRight size={15} />
@@ -133,10 +137,10 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile menu toggle */}
+          {/* MOBILE MENU BUTTON */}
           <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="border border-white/20 p-2.5 text-white md:hidden"
+            onClick={() => setMenuOpen((previous) => !previous)}
+            className="border border-white/30 p-2.5 text-white transition hover:bg-white/10 lg:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
@@ -144,17 +148,22 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile menu */}
+        {/* MOBILE NAVIGATION */}
         {menuOpen && (
-          <div className="border-t border-white/15 pb-5 pt-4 md:hidden">
-
+          <div className="border-t border-white/15 pb-5 pt-4 lg:hidden">
             <nav className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
                   onClick={closeMenu}
-                  className={linkClass}
+                  className={({ isActive }) =>
+                    `px-3 py-3 text-xs font-bold uppercase tracking-wider transition ${
+                      isActive
+                        ? "bg-white/10 text-[#E7D8BA]"
+                        : "text-white/85 hover:bg-white/5 hover:text-[#E7D8BA]"
+                    }`
+                  }
                 >
                   {link.name}
                 </NavLink>
@@ -165,7 +174,7 @@ export default function Navbar() {
                   <Link
                     to="/dashboard"
                     onClick={closeMenu}
-                    className="px-3 py-3 text-xs font-bold uppercase tracking-wider text-white"
+                    className="px-3 py-3 text-xs font-bold uppercase tracking-wider text-white hover:text-[#E7D8BA]"
                   >
                     Dashboard
                   </Link>
@@ -183,7 +192,7 @@ export default function Navbar() {
                   <Link
                     to="/login"
                     onClick={closeMenu}
-                    className="border border-white/30 py-3 text-center text-xs font-bold uppercase"
+                    className="border border-white/40 py-3 text-center text-xs font-bold uppercase text-white transition hover:bg-white/10"
                   >
                     Login
                   </Link>
@@ -191,7 +200,7 @@ export default function Navbar() {
                   <Link
                     to="/register"
                     onClick={closeMenu}
-                    className="bg-[#C6A36A] py-3 text-center text-xs font-bold uppercase text-[#173F35]"
+                    className="bg-[#E7D8BA] py-3 text-center text-xs font-bold uppercase text-[#294B40] transition hover:bg-white"
                   >
                     Register
                   </Link>
@@ -199,8 +208,8 @@ export default function Navbar() {
               )}
             </nav>
 
-            <div className="mt-5 flex items-center gap-2 px-3 text-[10px] uppercase tracking-wider text-[#D8DED8]">
-              <MapPin size={14} className="text-[#C6A36A]" />
+            <div className="mt-5 flex items-center gap-2 px-3 text-[10px] uppercase tracking-wider text-white/70">
+              <MapPin size={14} className="text-[#E7D8BA]" />
               Rewa, Madhya Pradesh
             </div>
           </div>

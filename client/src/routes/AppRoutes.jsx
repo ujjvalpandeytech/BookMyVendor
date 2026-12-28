@@ -13,6 +13,7 @@ import Services from "../pages/Services";
 import ServiceDetails from "../pages/ServiceDetails";
 import VendorDirectory from "../pages/VendorDirectory";
 import VendorDetails from "../pages/VendorDetails";
+import Contact from "../pages/Contact";
 
 // Dashboard pages
 import Dashboard from "../pages/Dashboard";
@@ -34,6 +35,8 @@ export default function AppRoutes() {
 
         <Route path="/vendors" element={<VendorDirectory />} />
         <Route path="/vendors/:id" element={<VendorDetails />} />
+
+        <Route path="/contact" element={<Contact />} />
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
